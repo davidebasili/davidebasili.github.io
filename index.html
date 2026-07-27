@@ -43,29 +43,30 @@
   nav {
     position: fixed; top: 0; width: 100%; z-index: 100;
     display: flex; justify-content: space-between; align-items: center;
-    padding: 18px 6%;
+    padding: 16px 6%;
     background: rgba(11,15,20,0.75);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
   nav .logo { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--accent); }
   nav .logo span { color: var(--text-dim); }
+  nav .nav-right { display: flex; align-items: center; gap: 26px; }
   nav ul { display: flex; gap: 30px; list-style: none; }
   nav a { text-decoration: none; color: var(--text-dim); font-size: 0.9rem; transition: color 0.2s; }
   nav a:hover { color: var(--accent); }
+  .nav-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent);
+    background: var(--accent-soft); border: 1px solid rgba(94,234,212,0.25);
+    padding: 5px 12px; border-radius: 20px; white-space: nowrap;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
 
   section { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 100px 6% 20px; }
 
   /* HERO */
-  .hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding-top: 60px; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent);
-    background: var(--accent-soft); border: 1px solid rgba(94,234,212,0.25);
-    padding: 6px 14px; border-radius: 20px; width: fit-content; margin-bottom: 26px;
-  }
-  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.6s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .hero { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; padding-top: 130px; }
 
   .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
   .hero h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -171,6 +172,7 @@
 
   @media (max-width: 640px) {
     nav ul { display: none; }
+    .hero { padding-top: 110px; }
     .stat-row { grid-template-columns: 1fr; }
   }
 </style>
@@ -179,16 +181,18 @@
 
 <nav>
   <div class="logo">davide<span>.dev</span></div>
-  <ul>
-    <li><a href="#chi-sono">Chi sono</a></li>
-    <li><a href="#servizi">Servizi</a></li>
-    <li><a href="#progetti">Progetti</a></li>
-    <li><a href="#contatti">Contatti</a></li>
-  </ul>
+  <div class="nav-right">
+    <ul>
+      <li><a href="#chi-sono">Chi sono</a></li>
+      <li><a href="#servizi">Servizi</a></li>
+      <li><a href="#progetti">Progetti</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+    <span class="nav-badge"><span class="dot"></span> Disponibile</span>
+  </div>
 </nav>
 
 <section class="hero">
-  <div class="eyebrow"><span class="dot"></span> Disponibile per nuovi progetti</div>
   <h1>Costruisco <span class="grad">software</span><br>che risolve problemi veri.</h1>
   <p class="lead">Sono Davide, studente di Ingegneria Informatica a Bologna. Realizzo siti web, automazioni e piccoli strumenti su misura per attività e team che vogliono smettere di perdere tempo con task ripetitivi.</p>
   <div class="cta-row">
